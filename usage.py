@@ -1,11 +1,19 @@
 def summarize(total_gb, used_gb , days_left):
 
+
+    if days_left <= 0 :
+        raise ValueError ("days_left must be positive")
+
     remaining = total_gb - used_gb
-    per_day = remaining / days_left
-    percent = used_gb / total_gb *100
-    print (f"your consumption of the package {percent} %")
-    print (f"remaining {remaining} for a period {days_left} days")
-    print (f"you can consume {per_day} giga in day")
+    return{
+        "percent" : used_gb / total_gb *100,
+        "remaining" : remaining,
+        "per_day" : remaining / days_left,
+        
+    }
+    
+    
+
 
 
 def ask_number(question):
@@ -15,15 +23,24 @@ def ask_number(question):
         try:
             return float(input(question))
         except ValueError :
-            print ("please try again")
+            print ("please try a valid number")
 
 
 def main ():
     total = ask_number("package size in gigabyets :  ")
-    used = ask_number("the consumer unitl now in giga:  ")
-    days = ask_number("the number of remaining days:  ")
+    used = ask_number("used so  far in gb :  ")
+    days = ask_number("remaining days:  ")
+    try:
 
-    summarize(total, used , days)
+        result = summarize(total, used , days)
+    except ValueError as error:
+        print (f"error {error}")
+        return
+
+    
+    print (f"your consumption of the package {result['percent']} %")
+    print (f"remaining {result['remaining']} for a period  days")
+    print (f"you can consume {result['per_day']} giga in day")
 
 
 if __name__ == "__main__" :
